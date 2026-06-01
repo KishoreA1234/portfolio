@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Kishore A – Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#03060b;--bg2:#060d16;--panel:rgba(4,14,28,0.9);--c1:#00ffe7;--c2:#0055ff;--c3:#bf00ff;--c4:#ff003c;--gold:#ffd000;--text:#ddeeff;--dim:#4a7090;--nav-bg:rgba(3,6,11,0.92);--card-bg:rgba(4,14,28,0.9);}
+/* LIGHT THEME */
+body.light{--bg:#f0f4ff;--bg2:#e4eaf8;--panel:rgba(255,255,255,0.92);--text:#0a1628;--dim:#5a6a8a;--nav-bg:rgba(240,244,255,0.95);--card-bg:rgba(255,255,255,0.95);}
+body.light .card{background:var(--card-bg);border-color:rgba(0,85,255,0.15);}
+body.light .card:hover{border-color:rgba(0,85,255,0.4);box-shadow:0 0 40px rgba(0,85,255,0.08);}
+body.light nav{background:var(--nav-bg);border-bottom-color:rgba(0,85,255,0.15);}
+body.light .nlinks.open{background:rgba(240,244,255,.98);}
+body.light body::after{background:none;}
+body.light .hbg{background:radial-gradient(ellipse 70% 50% at 30% 50%,rgba(0,85,255,.06) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 80% 30%,rgba(191,0,255,.05) 0%,transparent 60%);}
+body.light .grid2{background-image:linear-gradient(rgba(0,85,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,85,255,.04) 1px,transparent 1px);}
+body.light .coitem{background:var(--card-bg);border-color:rgba(0,85,255,.15);}
+body.light .coitem:hover{border-color:rgba(0,85,255,.4);background:rgba(0,85,255,.04);}
+body.light .finp{background:rgba(0,0,0,.03);border-color:rgba(0,85,255,.2);color:var(--text);}
+body.light .finp:focus{border-color:var(--c2);}
+body.light .loader{background:var(--bg);}
+body.light footer{background:rgba(224,232,255,.6);}
+body.light .sfloat a{background:var(--card-bg);border-color:rgba(0,85,255,.15);}
+body.light .cbot{background:var(--bg2);}
+body.light .cm.b{background:rgba(0,85,255,.06);border-color:rgba(0,85,255,.2);}
+body.light .iitem{background:rgba(0,85,255,.04);border-color:rgba(0,85,255,.1);}
+body.light .skbar{background:rgba(0,0,0,.08);}
+body.light .adcard{background:var(--card-bg);border-color:rgba(0,85,255,.15);}
+/* THEME TOGGLE BUTTON */
+.theme-btn{width:38px;height:22px;border-radius:11px;border:1.5px solid var(--c1);background:rgba(0,255,231,.1);cursor:pointer;position:relative;transition:all .3s;flex-shrink:0;display:flex;align-items:center;padding:2px;}
+.theme-btn .knob{width:16px;height:16px;border-radius:50%;background:var(--c1);transition:transform .3s;display:flex;align-items:center;justify-content:center;font-size:9px;}
+body.light .theme-btn{border-color:var(--c2);background:rgba(0,85,255,.1);}
+body.light .theme-btn .knob{transform:translateX(16px);background:var(--c2);}
+html,body{transition:background .3s,color .3s;}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;overflow-x:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--c1)}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9997;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);}
+#prog{position:fixed;top:0;left:0;height:2px;z-index:9999;background:linear-gradient(90deg,var(--c2),var(--c1),var(--c3));transition:width .1s;width:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;background:rgba(3,6,11,0.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,255,231,0.1);}
+.nlogo{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.1rem;color:var(--c1);letter-spacing:3px;cursor:pointer;text-shadow:0 0 20px var(--c1)}
+.nlinks{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+.nl{font-family:'Share Tech Mono',monospace;font-size:.72rem;color:var(--dim);padding:5px 9px;cursor:pointer;letter-spacing:1px;transition:all .2s;border:1px solid transparent;border-radius:2px}
+.nl:hover{color:var(--c1);border-color:rgba(0,255,231,0.2);background:rgba(0,255,231,0.05)}
+.ncv{font-family:'Orbitron',sans-serif;font-size:.65rem;font-weight:700;padding:7px 14px;border-radius:2px;cursor:pointer;letter-spacing:2px;background:transparent;color:var(--c1);border:1px solid var(--c1);transition:all .3s}
+.ncv:hover{background:var(--c1);color:#000;box-shadow:0 0 25px rgba(0,255,231,0.5)}
+.mbtn{display:none;background:none;border:none;color:var(--c1);font-size:1.4rem;cursor:pointer}
+@media(max-width:768px){.nlinks{display:none}.nlinks.open{display:flex;flex-direction:column;position:fixed;top:60px;left:0;right:0;background:rgba(3,6,11,.98);padding:1rem;border-bottom:1px solid rgba(0,255,231,.1)}.mbtn{display:block}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<style>
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:60px;flex-direction:column}
+.hbg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 30% 50%,rgba(0,85,255,.1) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 80% 30%,rgba(191,0,255,.08) 0%,transparent 60%),radial-gradient(ellipse 40% 60% at 60% 80%,rgba(0,255,231,.05) 0%,transparent 60%)}
+.grid2{position:absolute;inset:0;background-image:linear-gradient(rgba(0,255,231,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,231,.025) 1px,transparent 1px);background-size:40px 40px}
+.hinner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1100px;width:100%;padding:2rem}
+@media(max-width:768px){.hinner{grid-template-columns:1fr;text-align:center}}
+.avatar-wrap{display:flex;justify-content:center;align-items:center;position:relative}
+.avatar-ring{width:300px;height:300px;border-radius:50%;position:relative;border:1px solid rgba(0,255,231,.2);box-shadow:0 0 60px rgba(0,255,231,.1),inset 0 0 60px rgba(0,85,255,.05);animation:ring-spin 20s linear infinite;}
+.avatar-ring::before{content:'';position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(0,255,231,.1);animation:ring-spin 12s linear infinite reverse}
+.avatar-ring::after{content:'';position:absolute;inset:-24px;border-radius:50%;border:1px solid rgba(191,0,255,.1);animation:ring-spin 30s linear infinite}
+@keyframes ring-spin{to{transform:rotate(360deg)}}
+.robot-svg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;animation:float-bot 4s ease-in-out infinite}
+@keyframes float-bot{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.avatar-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--c1);box-shadow:0 0 12px var(--c1)}
+.scan-line{position:absolute;left:10%;right:10%;height:2px;background:linear-gradient(90deg,transparent,var(--c1),transparent);opacity:.6;animation:scan 3s ease-in-out infinite}
+@keyframes scan{0%{top:20%;opacity:.6}50%{top:80%;opacity:.3}100%{top:20%;opacity:.6}}
+.htag{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(0,255,231,.2);border-radius:2px;padding:5px 14px;margin-bottom:1.5rem;font-family:'Share Tech Mono',monospace;font-size:.7rem;color:var(--c1);background:rgba(0,255,231,.04);animation:fadeup .8s both}
+.hpulse{width:6px;height:6px;background:var(--gold);border-radius:50%;box-shadow:0 0 8px var(--gold);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.6)}}
+@keyframes fadeup{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hname{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(2.5rem,5vw,4.5rem);line-height:1;margin-bottom:.75rem;animation:fadeup .8s .15s both}
+.hname .n1{display:block;color:#fff}
+.hname .n2{display:block;background:linear-gradient(135deg,var(--c1) 0%,var(--c3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.htype{font-family:'Share Tech Mono',monospace;font-size:clamp(.85rem,1.5vw,1rem);color:var(--c1);margin-bottom:1rem;min-height:1.5em;animation:fadeup .8s .3s both}
+.hsub{font-size:.9rem;color:var(--dim);line-height:1.7;margin-bottom:2rem;max-width:460px;animation:fadeup .8s .45s both}
+.hbtns{display:flex;gap:.75rem;flex-wrap:wrap;animation:fadeup .8s .6s both}
+@media(max-width:768px){.hbtns{justify-content:center}.hsub{margin:0 auto 2rem}}
+.bp{font-family:'Orbitron',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:2px;padding:12px 24px;border-radius:2px;cursor:pointer;border:none;transition:all .3s;background:linear-gradient(135deg,var(--c2),var(--c1));color:#000}
+.bp:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,255,231,.4)}
+.bg{font-family:'Orbitron',sans-serif;font-size:.65rem;font-weight:600;letter-spacing:2px;padding:11px 20px;border-radius:2px;cursor:pointer;transition:all .3s;background:transparent;color:var(--c1);border:1px solid rgba(0,255,231,.4)}
+.bg:hover{background:rgba(0,255,231,.08);box-shadow:0 0 20px rgba(0,255,231,.15)}
+.bi{width:40px;height:40px;border-radius:2px;cursor:pointer;font-size:1rem;background:transparent;color:var(--dim);border:1px solid rgba(255,255,255,.08);display:inline-flex;align-items:center;justify-content:center;transition:all .3s;text-decoration:none}
+.bi:hover{color:var(--c1);border-color:rgba(0,255,231,.3);background:rgba(0,255,231,.06)}
+@keyframes blink2{0%,100%{opacity:1}50%{opacity:0}}
+.cursor{animation:blink2 1s step-end infinite;display:inline-block}
+</style>
+<style>
+.stats-bar{display:flex;gap:0;border-top:1px solid rgba(0,255,231,.1);border-bottom:1px solid rgba(0,255,231,.1);background:rgba(4,14,28,.6);width:100%;position:relative;z-index:1}
+.stat-item{flex:1;text-align:center;padding:1.5rem 1rem;border-right:1px solid rgba(0,255,231,.1);position:relative;overflow:hidden}
+.stat-item:last-child{border-right:none}
+.snum{font-family:'Orbitron',sans-serif;font-size:2rem;font-weight:900;background:linear-gradient(135deg,var(--c1),var(--c3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.slbl{font-family:'Share Tech Mono',monospace;font-size:.65rem;color:var(--dim);letter-spacing:2px;margin-top:.25rem}
+.sec{padding:5rem 2rem;max-width:1200px;margin:0 auto}
+.stag{font-family:'Share Tech Mono',monospace;font-size:.65rem;color:var(--c1);letter-spacing:4px;margin-bottom:.5rem;display:flex;align-items:center;gap:10px}
+.stag::before{content:'';width:24px;height:1px;background:var(--c1);box-shadow:0 0 6px var(--c1)}
+.stitle{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(1.6rem,3.5vw,2.8rem);margin-bottom:2.5rem;line-height:1.1}
+.stitle em{font-style:normal;color:var(--c1)}
+.card{background:var(--panel);border:1px solid rgba(0,255,231,.1);border-radius:4px;transition:all .3s;backdrop-filter:blur(12px)}
+.card:hover{border-color:rgba(0,255,231,.3);box-shadow:0 0 40px rgba(0,255,231,.06)}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:768px){.agrid{grid-template-columns:1fr}}
+.acard{padding:2rem}
+.atitle{font-family:'Share Tech Mono',monospace;font-size:.7rem;color:var(--c1);letter-spacing:3px;margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:1px solid rgba(0,255,231,.1)}
+.edu-tl{border-left:1px solid rgba(0,255,231,.2);padding-left:1.5rem}
+.edu-node{position:relative;padding-bottom:1.75rem}
+.edu-node:last-child{padding-bottom:0}
+.edu-node::before{content:'';position:absolute;left:-1.65rem;top:5px;width:7px;height:7px;border-radius:50%;background:var(--c1);box-shadow:0 0 10px var(--c1),0 0 20px rgba(0,255,231,.3)}
+.eyr{font-family:'Share Tech Mono',monospace;font-size:.65rem;color:var(--c1);margin-bottom:.2rem}
+.edeg{font-family:'Orbitron',sans-serif;font-size:.78rem;font-weight:700;margin-bottom:.2rem;line-height:1.3}
+.esch{font-size:.82rem;color:var(--dim);line-height:1.5}
+.egrd{font-family:'Share Tech Mono',monospace;font-size:.7rem;color:#00ff88;margin-top:.2rem}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1.25rem}
+.iitem{padding:.7rem 1rem;background:rgba(0,255,231,.03);border:1px solid rgba(0,255,231,.08);border-radius:3px}
+.ilbl{font-family:'Share Tech Mono',monospace;font-size:.6rem;color:var(--dim);margin-bottom:.2rem}
+.ival{font-size:.82rem;font-weight:600}
+.skgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem}
+.skcard{padding:1.5rem}
+.skcname{font-family:'Share Tech Mono',monospace;font-size:.68rem;color:var(--c1);letter-spacing:2px;margin-bottom:1.5rem;display:flex;align-items:center;gap:8px}
+.ski{margin-bottom:1.1rem}
+.skrow{display:flex;justify-content:space-between;font-size:.82rem;font-weight:600;margin-bottom:.35rem}
+.skpct{font-family:'Share Tech Mono',monospace;font-size:.65rem;color:var(--dim)}
+.skbar{height:3px;background:rgba(255,255,255,.05);border-radius:1px;overflow:hidden}
+.skfill{height:100%;border-radius:1px;background:linear-gradient(90deg,var(--c2),var(--c1));box-shadow:0 0 6px var(--c1);width:0;transition:width 1.6s cubic-bezier(.4,0,.2,1)}
+</style>
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem}
+.pcard{padding:1.75rem;position:relative;overflow:hidden}
+.pcard::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--c1),var(--c3),transparent);transform:scaleX(0);transform-origin:left;transition:.5s}
+.pcard:hover::after{transform:scaleX(1)}
+.pimg{height:140px;border-radius:3px;margin-bottom:1.25rem;overflow:hidden;background:linear-gradient(135deg,rgba(0,85,255,.15),rgba(191,0,255,.15));display:flex;align-items:center;justify-content:center;font-size:3.5rem;border:1px solid rgba(0,255,231,.08);position:relative}
+.pnum{font-family:'Share Tech Mono',monospace;font-size:.62rem;color:var(--c1);margin-bottom:.4rem;letter-spacing:2px}
+.ptitle{font-family:'Orbitron',sans-serif;font-size:.82rem;font-weight:700;margin-bottom:.75rem;line-height:1.35}
+.pdesc{font-size:.83rem;color:var(--dim);margin-bottom:1rem;line-height:1.65}
+.ttags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1rem}
+.tt{font-family:'Share Tech Mono',monospace;font-size:.6rem;padding:3px 7px;border-radius:2px;background:rgba(0,255,231,.06);border:1px solid rgba(0,255,231,.15);color:var(--c1)}
+.pbtns{display:flex;gap:.5rem}
+.pb{font-family:'Orbitron',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:1px;padding:7px 12px;border-radius:2px;cursor:pointer;transition:all .2s;border:none}
+.pb1{background:rgba(0,85,255,.2);border:1px solid rgba(0,85,255,.4);color:var(--c1)}
+.pb1:hover{background:rgba(0,85,255,.4)}
+.pb2{background:transparent;border:1px solid rgba(255,255,255,.08);color:var(--dim)}
+.pb2:hover{border-color:var(--dim);color:var(--text)}
+.icard{padding:2.5rem;max-width:820px}
+.ibadge{display:inline-flex;align-items:center;gap:6px;margin-bottom:1.5rem;background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.25);color:#00ff88;padding:4px 12px;border-radius:2px;font-family:'Share Tech Mono',monospace;font-size:.65rem}
+.itop{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem}
+.ititle{font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:800;margin-bottom:.4rem}
+.iorg{font-family:'Share Tech Mono',monospace;font-size:.7rem;color:var(--c1)}
+.idate{font-family:'Share Tech Mono',monospace;font-size:.65rem;color:var(--dim);padding:6px 12px;border-radius:2px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);text-align:right}
+.iskills{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin-top:1.25rem}
+.iskill{padding:7px 12px;background:rgba(0,255,231,.04);border:1px solid rgba(0,255,231,.12);border-radius:2px;text-align:center;font-size:.78rem;font-weight:600}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1rem}
+.ccard{padding:1.1rem 1.4rem;display:flex;align-items:center;gap:1rem}
+.cico{width:42px;height:42px;border-radius:3px;flex-shrink:0;background:linear-gradient(135deg,rgba(0,85,255,.25),rgba(191,0,255,.25));border:1px solid rgba(0,255,231,.15);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.cname{font-size:.8rem;font-weight:600;line-height:1.35;margin-bottom:.15rem}
+.corg{font-family:'Share Tech Mono',monospace;font-size:.6rem;color:var(--dim)}
+.cvfy{margin-left:auto;padding:5px 10px;background:rgba(0,255,231,.06);border:1px solid rgba(0,255,231,.15);border-radius:2px;color:var(--c1);cursor:pointer;font-family:'Share Tech Mono',monospace;font-size:.6rem;flex-shrink:0;transition:all .2s}
+.cvfy:hover{background:rgba(0,255,231,.15)}
+</style>
+<style>
+.cogrid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:768px){.cogrid{grid-template-columns:1fr}}
+.colist{display:flex;flex-direction:column;gap:.75rem}
+.coitem{display:flex;align-items:center;gap:1rem;padding:.9rem 1.1rem;background:var(--panel);border:1px solid rgba(0,255,231,.1);border-radius:3px;transition:all .3s;text-decoration:none;color:inherit}
+.coitem:hover{border-color:rgba(0,255,231,.3);background:rgba(0,255,231,.03);transform:translateX(4px)}
+.coico{font-size:1.1rem;width:32px;text-align:center}
+.colbl{font-family:'Share Tech Mono',monospace;font-size:.6rem;color:var(--dim)}
+.coval{font-size:.88rem;font-weight:600}
+.cform{padding:2rem}
+.flbl{font-family:'Share Tech Mono',monospace;font-size:.65rem;color:var(--c1);letter-spacing:1px;display:block;margin-bottom:.45rem}
+.finp{width:100%;padding:10px 14px;border-radius:2px;background:rgba(255,255,255,.03);border:1px solid rgba(0,255,231,.12);color:var(--text);font-family:'Rajdhani',sans-serif;font-size:.9rem;outline:none;transition:all .2s;margin-bottom:1rem}
+.finp:focus{border-color:var(--c1);box-shadow:0 0 0 2px rgba(0,255,231,.08)}
+textarea.finp{resize:vertical;min-height:110px;margin-bottom:1rem}
+.fsbmt{width:100%;padding:13px;border-radius:2px;border:none;cursor:pointer;font-family:'Orbitron',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:2px;background:linear-gradient(135deg,var(--c2),var(--c1));color:#000;transition:all .3s}
+.fsbmt:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(0,255,231,.35)}
+.rbox{padding:2rem;text-align:center}
+.rprev{height:420px;border-radius:4px;margin-top:1.5rem;background:linear-gradient(135deg,rgba(0,85,255,.08),rgba(191,0,255,.08));border:1px dashed rgba(0,255,231,.15);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem}
+.rinfo{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1.5rem;max-width:480px;margin-left:auto;margin-right:auto}
+.ri{display:flex;gap:.5rem;align-items:center;padding:8px 12px;background:rgba(0,255,231,.04);border:1px solid rgba(0,255,231,.1);border-radius:2px;font-size:.8rem}
+.sfloat{position:fixed;right:1.25rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.6rem;z-index:100}
+.sfloat a{width:34px;height:34px;border-radius:3px;display:flex;align-items:center;justify-content:center;background:var(--panel);border:1px solid rgba(0,255,231,.1);color:var(--dim);font-size:.85rem;transition:all .3s;text-decoration:none}
+.sfloat a:hover{color:var(--c1);border-color:rgba(0,255,231,.3);box-shadow:0 0 12px rgba(0,255,231,.15)}
+@media(max-width:768px){.sfloat{display:none}}
+.btop{position:fixed;bottom:2rem;right:1.25rem;z-index:100;width:38px;height:38px;border-radius:3px;cursor:pointer;background:linear-gradient(135deg,var(--c2),var(--c1));border:none;color:#000;font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:all .3s;opacity:0;pointer-events:none}
+.btop.on{opacity:1;pointer-events:all}
+.btop:hover{transform:scale(1.08)}
+footer{border-top:1px solid rgba(0,255,231,.1);padding:2.5rem 2rem;text-align:center;background:rgba(6,13,22,.5)}
+.fname{font-family:'Orbitron',sans-serif;font-size:1.4rem;font-weight:900;background:linear-gradient(135deg,var(--c1),var(--c3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.4rem}
+.loader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2rem;}
+.loader.done{display:none !important;}
+.lring{width:56px;height:56px;border-radius:50%;border:2px solid rgba(0,255,231,.15);border-top-color:var(--c1);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ltxt{font-family:'Share Tech Mono',monospace;font-size:.72rem;color:var(--c1);letter-spacing:3px}
+.lprog{width:200px;height:1px;background:rgba(0,255,231,.1);border-radius:1px;overflow:hidden}
+.lpfill{height:100%;background:linear-gradient(90deg,var(--c2),var(--c1));animation:lprog 1.8s ease forwards}
+@keyframes lprog{from{width:0}to{width:100%}}
+.rev{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rev.vis{opacity:1;transform:translateY(0)}
+.cbot-btn{position:fixed;bottom:2rem;left:1.5rem;z-index:200;width:50px;height:50px;border-radius:50%;cursor:pointer;background:linear-gradient(135deg,var(--c3),var(--c2));border:none;color:#fff;font-size:1.3rem;box-shadow:0 6px 24px rgba(191,0,255,.4);transition:all .3s;display:flex;align-items:center;justify-content:center}
+.cbot-btn:hover{transform:scale(1.1)}
+.cbot{position:fixed;bottom:5.5rem;left:1.5rem;z-index:200;width:290px;border-radius:8px;overflow:hidden;background:var(--bg2);border:1px solid rgba(0,255,231,.15);box-shadow:0 20px 60px rgba(0,0,0,.6);transition:all .3s;transform-origin:bottom left}
+.cbot.hide{transform:scale(.8);opacity:0;pointer-events:none}
+.cbh{padding:.85rem 1.1rem;border-bottom:1px solid rgba(0,255,231,.1);display:flex;align-items:center;gap:.65rem}
+.cbav{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--c3),var(--c2));display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.cbn{font-family:'Orbitron',sans-serif;font-size:.7rem;font-weight:700}
+.cbs{font-family:'Share Tech Mono',monospace;font-size:.6rem;color:#00ff88}
+.cbmsg{height:190px;overflow-y:auto;padding:.85rem;display:flex;flex-direction:column;gap:.6rem}
+.cm{padding:7px 11px;border-radius:6px;font-size:.78rem;max-width:88%;line-height:1.45}
+.cm.b{background:rgba(0,255,231,.08);border:1px solid rgba(0,255,231,.15);align-self:flex-start}
+.cm.u{background:rgba(0,85,255,.18);border:1px solid rgba(0,85,255,.3);align-self:flex-end}
+.cbi2{padding:.65rem;border-top:1px solid rgba(0,255,231,.1);display:flex;gap:.4rem}
+.cbi2 input{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(0,255,231,.12);border-radius:4px;padding:7px 10px;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:.82rem;outline:none}
+.cbi2 button{background:var(--c2);border:none;border-radius:4px;padding:7px 10px;color:#fff;cursor:pointer}
+.adgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+.adcard{padding:1.5rem;border-radius:4px;cursor:pointer;text-align:center;transition:all .3s;background:var(--panel);border:1px solid rgba(0,255,231,.1)}
+.adcard:hover{border-color:rgba(0,255,231,.35);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.adico{font-size:1.8rem;margin-bottom:.65rem}
+.adlbl{font-family:'Orbitron',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:1px}
+</style>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div style="font-family:'Orbitron',sans-serif;font-size:1.4rem;font-weight:900;color:var(--c1);letter-spacing:4px;text-shadow:0 0 30px var(--c1)">KISHORE A</div>
+  <div class="lring"></div>
+  <div class="lprog"><div class="lpfill"></div></div>
+  <div class="ltxt">BOOTING PORTFOLIO...</div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nlogo" id="nlogo" onclick="logoClick()">KA</div>
+  <div class="nlinks" id="nlinks">
+    <div class="nl" onclick="go('hero')">HOME</div>
+    <div class="nl" onclick="go('about')">ABOUT</div>
+    <div class="nl" onclick="go('skills')">SKILLS</div>
+    <div class="nl" onclick="go('projects')">PROJECTS</div>
+    <div class="nl" onclick="go('internship')">INTERNSHIP</div>
+    <div class="nl" onclick="go('certifications')">CERTIFICATIONS</div>
+    <div class="nl" onclick="go('resume')">RESUME</div>
+    <div class="nl" onclick="go('contact')">CONTACT</div>
+    <button class="ncv" id="cvBtn" onclick="downloadResume()">⬇ CV</button>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme"><span class="knob" id="themeKnob">🌙</span></button>
+  </div>
+  <button class="mbtn" id="mbtn" onclick="toggleMob()">☰</button>
+</nav>
+
+<!-- SOCIAL FLOAT -->
+<div class="sfloat">
+  <a href="mailto:akkishore831@gmail.com" title="Email">✉</a>
+  <a href="https://linkedin.com/in/kishore-a-a423a5330" target="_blank" title="LinkedIn">in</a>
+  <a href="https://github.com" target="_blank" title="GitHub">⌥</a>
+  <a href="tel:6383346724" title="Phone">☎</a>
+</div>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hbg"></div><div class="grid2"></div>
+  <div class="hinner">
+    <div>
+      <div class="htag"><div class="hpulse"></div><span>AVAILABLE FOR GET ROLES</span></div>
+      <div class="hname"><span class="n1">KISHORE</span></div>
+      <div class="htype"><span style="color:var(--dim)">$ </span><span id="typewriter"></span><span class="cursor">_</span></div>
+      <p class="hsub">Graduate Mechatronics Engineer specializing in ESP32, Raspberry Pi 5, ROS, AI Automation &amp; Autonomous Robotic Systems. Based in Tamil Nadu, India.</p>
+      <div class="hbtns">
+        <button class="bp" onclick="go('contact')">⚡ HIRE ME</button>
+        <button class="bg" onclick="go('projects')">VIEW PROJECTS</button>
+        <a href="https://linkedin.com/in/kishore-a-a423a5330" target="_blank" class="bi">in</a>
+        <a href="mailto:akkishore831@gmail.com" class="bi">✉</a>
+      </div>
+    </div>
+    <div class="avatar-wrap">
+      <div class="avatar-ring">
+        <div class="robot-svg">
+          <svg width="220" height="240" viewBox="0 0 220 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="bodyGrad" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#0a2040"/><stop offset="100%" stop-color="#020810"/></radialGradient>
+              <filter id="glow"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <filter id="glow2"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0055ff"/><stop offset="100%" stop-color="#00ffe7"/></linearGradient>
+            </defs>
+            <rect x="60" y="100" width="100" height="90" rx="8" fill="url(#bodyGrad)" stroke="#00ffe7" stroke-width="1" opacity="0.9"/>
+            <rect x="72" y="115" width="76" height="35" rx="4" fill="rgba(0,255,231,0.06)" stroke="rgba(0,255,231,0.2)" stroke-width="0.5"/>
+            <rect x="78" y="121" width="20" height="8" rx="2" fill="rgba(0,85,255,0.3)" stroke="rgba(0,85,255,0.5)" stroke-width="0.5"/>
+            <rect x="102" y="121" width="20" height="8" rx="2" fill="rgba(191,0,255,0.3)" stroke="rgba(191,0,255,0.5)" stroke-width="0.5"/>
+            <rect x="126" y="121" width="14" height="8" rx="2" fill="rgba(0,255,231,0.2)" stroke="rgba(0,255,231,0.3)" stroke-width="0.5"/>
+            <circle cx="110" cy="155" r="16" fill="rgba(0,85,255,0.15)" stroke="url(#cyanGrad)" stroke-width="1.5" filter="url(#glow)"/>
+            <circle cx="110" cy="155" r="10" fill="rgba(0,255,231,0.1)" stroke="#00ffe7" stroke-width="1"/>
+            <circle cx="110" cy="155" r="4" fill="#00ffe7" filter="url(#glow2)"/>
+            <rect x="97" y="88" width="26" height="14" rx="3" fill="#060d18" stroke="rgba(0,255,231,0.2)" stroke-width="0.5"/>
+            <line x1="103" y1="91" x2="103" y2="99" stroke="rgba(0,255,231,0.3)" stroke-width="0.5"/>
+            <line x1="110" y1="91" x2="110" y2="99" stroke="rgba(0,255,231,0.4)" stroke-width="0.5"/>
+            <line x1="117" y1="91" x2="117" y2="99" stroke="rgba(0,255,231,0.3)" stroke-width="0.5"/>
+            <rect x="62" y="30" width="96" height="62" rx="12" fill="url(#bodyGrad)" stroke="#00ffe7" stroke-width="1"/>
+            <rect x="80" y="22" width="60" height="10" rx="3" fill="#060d18" stroke="rgba(0,255,231,0.2)" stroke-width="0.5"/>
+            <rect x="93" y="18" width="34" height="6" rx="2" fill="#050c14" stroke="rgba(0,85,255,0.3)" stroke-width="0.5"/>
+            <rect x="74" y="48" width="30" height="18" rx="4" fill="rgba(0,85,255,0.2)" stroke="url(#cyanGrad)" stroke-width="1.5" filter="url(#glow)"/>
+            <rect x="116" y="48" width="30" height="18" rx="4" fill="rgba(0,85,255,0.2)" stroke="url(#cyanGrad)" stroke-width="1.5" filter="url(#glow)"/>
+            <rect x="82" y="53" width="14" height="8" rx="2" fill="#00ffe7" filter="url(#glow2)" opacity="0.9"/>
+            <rect x="124" y="53" width="14" height="8" rx="2" fill="#00ffe7" filter="url(#glow2)" opacity="0.9"/>
+            <rect x="83" y="54" width="4" height="3" rx="1" fill="rgba(255,255,255,0.4)"/>
+            <rect x="125" y="54" width="4" height="3" rx="1" fill="rgba(255,255,255,0.4)"/>
+            <rect x="82" y="74" width="56" height="10" rx="3" fill="rgba(0,255,231,0.06)" stroke="rgba(0,255,231,0.2)" stroke-width="0.5"/>
+            <rect x="85" y="76" width="4" height="6" rx="1" fill="rgba(0,255,231,0.5)"/>
+            <rect x="92" y="76" width="4" height="6" rx="1" fill="rgba(0,85,255,0.3)"/>
+            <rect x="99" y="76" width="4" height="6" rx="1" fill="rgba(0,255,231,0.5)"/>
+            <rect x="106" y="76" width="4" height="6" rx="1" fill="rgba(0,85,255,0.3)"/>
+            <rect x="113" y="76" width="4" height="6" rx="1" fill="rgba(0,255,231,0.5)"/>
+            <rect x="120" y="76" width="4" height="6" rx="1" fill="rgba(0,85,255,0.3)"/>
+            <rect x="127" y="76" width="4" height="6" rx="1" fill="rgba(0,255,231,0.5)"/>
+            <rect x="20" y="108" width="40" height="60" rx="6" fill="url(#bodyGrad)" stroke="rgba(0,255,231,0.15)" stroke-width="0.5"/>
+            <rect x="160" y="108" width="40" height="60" rx="6" fill="url(#bodyGrad)" stroke="rgba(0,255,231,0.15)" stroke-width="0.5"/>
+            <rect x="26" y="120" width="28" height="4" rx="1" fill="rgba(0,255,231,0.15)"/>
+            <rect x="26" y="130" width="20" height="3" rx="1" fill="rgba(0,85,255,0.25)"/>
+            <rect x="26" y="140" width="24" height="3" rx="1" fill="rgba(191,0,255,0.2)"/>
+            <rect x="166" y="120" width="28" height="4" rx="1" fill="rgba(0,255,231,0.15)"/>
+            <rect x="166" y="130" width="20" height="3" rx="1" fill="rgba(0,85,255,0.25)"/>
+            <rect x="166" y="140" width="24" height="3" rx="1" fill="rgba(191,0,255,0.2)"/>
+            <rect x="72" y="190" width="30" height="45" rx="4" fill="url(#bodyGrad)" stroke="rgba(0,255,231,0.15)" stroke-width="0.5"/>
+            <rect x="118" y="190" width="30" height="45" rx="4" fill="url(#bodyGrad)" stroke="rgba(0,255,231,0.15)" stroke-width="0.5"/>
+            <circle cx="87" cy="210" r="5" fill="rgba(0,255,231,0.1)" stroke="rgba(0,255,231,0.3)" stroke-width="0.5"/>
+            <circle cx="133" cy="210" r="5" fill="rgba(0,255,231,0.1)" stroke="rgba(0,255,231,0.3)" stroke-width="0.5"/>
+            <rect x="66" y="228" width="42" height="12" rx="4" fill="#060d18" stroke="rgba(0,255,231,0.2)" stroke-width="0.5"/>
+            <rect x="112" y="228" width="42" height="12" rx="4" fill="#060d18" stroke="rgba(0,255,231,0.2)" stroke-width="0.5"/>
+            <circle cx="60" cy="107" r="4" fill="#060d18" stroke="rgba(0,255,231,0.3)" stroke-width="0.5"/>
+            <circle cx="160" cy="107" r="4" fill="#060d18" stroke="rgba(0,255,231,0.3)" stroke-width="0.5"/>
+            <circle cx="76" cy="38" r="3" fill="#00ff88" filter="url(#glow2)"/>
+            <circle cx="86" cy="38" r="3" fill="#ffd000" filter="url(#glow)"/>
+            <circle cx="96" cy="38" r="3" fill="#ff003c" filter="url(#glow)"/>
+          </svg>
+        </div>
+        <div class="scan-line"></div>
+        <div class="avatar-dot" style="top:calc(50% + 0px);left:calc(50% + 148px);transform:translate(-50%,-50%);background:#00ffe7;box-shadow:0 0 10px #00ffe7"></div>
+        <div class="avatar-dot" style="top:calc(50% + 140px);left:calc(50% + 46px);transform:translate(-50%,-50%);background:#0055ff;box-shadow:0 0 10px #0055ff;animation-delay:.4s"></div>
+        <div class="avatar-dot" style="top:calc(50% + 87px);left:calc(50% - 121px);transform:translate(-50%,-50%);background:#bf00ff;box-shadow:0 0 10px #bf00ff;animation-delay:.8s"></div>
+        <div class="avatar-dot" style="top:calc(50% - 87px);left:calc(50% - 121px);transform:translate(-50%,-50%);background:#00ffe7;box-shadow:0 0 10px #00ffe7;animation-delay:1.2s"></div>
+        <div class="avatar-dot" style="top:calc(50% - 140px);left:calc(50% + 46px);transform:translate(-50%,-50%);background:#ffd000;box-shadow:0 0 10px #ffd000;animation-delay:1.6s"></div>
+      </div>
+    </div>
+  </div>
+  <!-- Stats bar -->
+  <div class="stats-bar">
+    <div class="stat-item"><div class="snum" data-target="3" data-suffix="+">0+</div><div class="slbl">PROJECTS</div></div>
+    <div class="stat-item"><div class="snum" data-target="6" data-suffix="+">0+</div><div class="slbl">CERTIFICATIONS</div></div>
+    <div class="stat-item"><div class="snum" data-target="1" data-suffix="">0</div><div class="slbl">INTERNSHIP</div></div>
+    <div class="stat-item"><div class="snum" data-target="7.4" data-suffix="">0</div><div class="slbl">CGPA</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="sec">
+  <div class="rev"><div class="stag">ABOUT ME</div><h2 class="stitle">Engineering <em>The Future</em></h2></div>
+  <div class="agrid">
+    <div class="card acard rev">
+      <div class="atitle">// PROFESSIONAL SUMMARY</div>
+      <p style="color:var(--dim);line-height:1.85;margin-bottom:1.25rem;font-size:.9rem">Mechatronics Engineering graduate with deep expertise in Robotics, Embedded Systems, CAD, ROS, and Automation. Skilled in ESP32, Raspberry Pi, Python, and CATIA with hands-on experience building smart robotic systems and autonomous projects.</p>
+      <p style="color:var(--dim);line-height:1.85;font-size:.9rem">Passionate about bridging hardware and software through intelligent systems. Seeking a Graduate Engineer Trainee role to contribute to cutting-edge automotive and engineering solutions.</p>
+      <div class="info-grid">
+        <div class="iitem"><div class="ilbl">📍 LOCATION</div><div class="ival">Dharmapuri, TN, India</div></div>
+        <div class="iitem"><div class="ilbl">📧 EMAIL</div><div class="ival">akkishore831@gmail.com</div></div>
+        <div class="iitem"><div class="ilbl">📞 PHONE</div><div class="ival">+91 6383346724</div></div>
+        <div class="iitem"><div class="ilbl">🎓 STATUS</div><div class="ival">Graduate · Class of 2026</div></div>
+      </div>
+    </div>
+    <div class="card acard rev">
+      <div class="atitle">// EDUCATION TIMELINE</div>
+      <div class="edu-tl">
+        <div class="edu-node"><div class="eyr">09/2022 – 05/2026</div><div class="edeg">B.E. Mechatronics Engineering</div><div class="esch">Akshaya College of Engineering &amp; Technology, Coimbatore</div><div class="egrd">✦ CGPA: 7.4 / 10.0</div></div>
+        <div class="edu-node"><div class="eyr">06/2020 – 05/2022</div><div class="edeg">Higher Secondary (HSC)</div><div class="esch">Marutham Matric HSS, Morappur, Dharmapuri</div><div class="egrd">✦ Percentage: 53%</div></div>
+        <div class="edu-node"><div class="eyr">2019 – 2020</div><div class="edeg">Secondary School (SSLC)</div><div class="esch">Marutham Matric HSS, Morappur, Dharmapuri</div><div class="egrd">✦ Percentage: 84%</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="sec" style="background:linear-gradient(180deg,transparent,rgba(0,85,255,.03),transparent)">
+  <div class="rev"><div class="stag">CAPABILITIES</div><h2 class="stitle">Skills &amp; <em>Tech Stack</em></h2></div>
+  <div class="skgrid">
+    <div class="card skcard rev">
+      <div class="skcname">⌨️ PROGRAMMING</div>
+      <div class="ski"><div class="skrow"><span>Python</span><span class="skpct">85%</span></div><div class="skbar"><div class="skfill" data-pct="85"></div></div></div>
+      <div class="ski"><div class="skrow"><span>Embedded C</span><span class="skpct">80%</span></div><div class="skbar"><div class="skfill" data-pct="80"></div></div></div>
+      <div class="ski"><div class="skrow"><span>C++</span><span class="skpct">70%</span></div><div class="skbar"><div class="skfill" data-pct="70"></div></div></div>
+      <div class="ski"><div class="skrow"><span>Arduino IDE</span><span class="skpct">82%</span></div><div class="skbar"><div class="skfill" data-pct="82"></div></div></div>
+    </div>
+    <div class="card skcard rev">
+      <div class="skcname">🦾 EMBEDDED &amp; ROBOTICS</div>
+      <div class="ski"><div class="skrow"><span>ESP32</span><span class="skpct">88%</span></div><div class="skbar"><div class="skfill" data-pct="88"></div></div></div>
+      <div class="ski"><div class="skrow"><span>Raspberry Pi 5</span><span class="skpct">85%</span></div><div class="skbar"><div class="skfill" data-pct="85"></div></div></div>
+      <div class="ski"><div class="skrow"><span>ROS</span><span class="skpct">75%</span></div><div class="skbar"><div class="skfill" data-pct="75"></div></div></div>
+      <div class="ski"><div class="skrow"><span>IoT Systems</span><span class="skpct">80%</span></div><div class="skbar"><div class="skfill" data-pct="80"></div></div></div>
+    </div>
+    <div class="card skcard rev">
+      <div class="skcname">🔧 CAD &amp; TOOLS</div>
+      <div class="ski"><div class="skrow"><span>CATIA</span><span class="skpct">78%</span></div><div class="skbar"><div class="skfill" data-pct="78"></div></div></div>
+      <div class="ski"><div class="skrow"><span>Cirkit Designer</span><span class="skpct">80%</span></div><div class="skbar"><div class="skfill" data-pct="80"></div></div></div>
+      <div class="ski"><div class="skrow"><span>Power BI</span><span class="skpct">72%</span></div><div class="skbar"><div class="skfill" data-pct="72"></div></div></div>
+      <div class="ski"><div class="skrow"><span>VS Code</span><span class="skpct">90%</span></div><div class="skbar"><div class="skfill" data-pct="90"></div></div></div>
+    </div>
+    <div class="card skcard rev">
+      <div class="skcname">💡 SOFT SKILLS</div>
+      <div class="ski"><div class="skrow"><span>Communication</span><span class="skpct">85%</span></div><div class="skbar"><div class="skfill" data-pct="85"></div></div></div>
+      <div class="ski"><div class="skrow"><span>Teamwork</span><span class="skpct">90%</span></div><div class="skbar"><div class="skfill" data-pct="90"></div></div></div>
+      <div class="ski"><div class="skrow"><span>Problem Solving</span><span class="skpct">88%</span></div><div class="skbar"><div class="skfill" data-pct="88"></div></div></div>
+      <div class="ski"><div class="skrow"><span>Technical Writing</span><span class="skpct">82%</span></div><div class="skbar"><div class="skfill" data-pct="82"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="sec">
+  <div class="rev"><div class="stag">PORTFOLIO</div><h2 class="stitle">Featured <em>Projects</em></h2></div>
+  <div class="pgrid">
+    <div class="card pcard rev">
+      <div class="pimg">🦾</div>
+      <div class="pnum">PROJECT 01 · 2024–25</div>
+      <div class="ptitle">Smart Semi-Humanoid Robotic System</div>
+      <div class="pdesc">AI-based autonomous medicine delivery with OCR tablet segregation and real-time object detection using YOLO.</div>
+      <div class="ttags"><span class="tt">Raspberry Pi 5</span><span class="tt">ESP32</span><span class="tt">Python</span><span class="tt">OpenCV</span><span class="tt">OCR</span><span class="tt">YOLO</span><span class="tt">ROS</span></div>
+      <div class="pbtns"><button class="pb pb1" onclick="alert('GitHub link coming soon!')">⌥ GITHUB</button><button class="pb pb2" onclick="alert('Demo coming soon!')">▶ DEMO</button></div>
+    </div>
+    <div class="card pcard rev">
+      <div class="pimg">🤖</div>
+      <div class="pnum">PROJECT 02 · 2024</div>
+      <div class="ptitle">Semi-Humanoid Robot</div>
+      <div class="pdesc">Wireless robotic control system with Wi-Fi/Bluetooth communication, UART/PWM control, and advanced automation.</div>
+      <div class="ttags"><span class="tt">ESP32</span><span class="tt">Raspberry Pi 5</span><span class="tt">Python</span><span class="tt">UART/PWM</span><span class="tt">Cirkit Designer</span></div>
+      <div class="pbtns"><button class="pb pb1" onclick="alert('GitHub link coming soon!')">⌥ GITHUB</button><button class="pb pb2" onclick="alert('Demo coming soon!')">▶ DEMO</button></div>
+    </div>
+    <div class="card pcard rev">
+      <div class="pimg">🚗</div>
+      <div class="pnum">PROJECT 03 · 2023</div>
+      <div class="ptitle">Smart Campus Mobility Robot</div>
+      <div class="pdesc">Energy-efficient autonomous campus mobility robot with sensor fusion, modular design, and reliable obstacle avoidance.</div>
+      <div class="ttags"><span class="tt">Microcontroller</span><span class="tt">LDR</span><span class="tt">PIR Sensors</span><span class="tt">Motor Drivers</span><span class="tt">Relay Modules</span></div>
+      <div class="pbtns"><button class="pb pb1" onclick="alert('GitHub link coming soon!')">⌥ GITHUB</button><button class="pb pb2" onclick="alert('Demo coming soon!')">▶ DEMO</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERNSHIP -->
+<section id="internship" class="sec">
+  <div class="rev"><div class="stag">EXPERIENCE</div><h2 class="stitle">Internship <em>Experience</em></h2></div>
+  <div class="card icard rev">
+    <div class="ibadge">✦ COMPLETED · VERIFIED</div>
+    <div class="itop">
+      <div><div class="ititle">Integrated Robotics Internship</div><div class="iorg">iHub Robotics Pvt. Ltd. · Kochi, Kerala</div></div>
+      <div class="idate">23 Jun – 12 Jul 2025<br/>Duration: 3 Weeks</div>
+    </div>
+    <p style="color:var(--dim);line-height:1.8;font-size:.9rem;margin-bottom:1.25rem">Completed an intensive hands-on robotics internship covering robot design using ROS (Robot Operating System), 3D Printing, robotics simulation, and automation systems. Gained practical exposure to mechatronic integration and real-world engineering challenges.</p>
+    <div class="iskills">
+      <div class="iskill">ROS</div><div class="iskill">3D Printing</div><div class="iskill">Robotics Simulation</div>
+      <div class="iskill">Automation Systems</div><div class="iskill">Mechatronic Integration</div><div class="iskill">Robot Design</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="sec" style="background:linear-gradient(180deg,transparent,rgba(191,0,255,.03),transparent)">
+  <div class="rev"><div class="stag">ACHIEVEMENTS</div><h2 class="stitle">Certifications &amp; <em>Recognition</em></h2></div>
+  <div class="cgrid">
+    <div class="card ccard rev"><div class="cico">⚡</div><div style="flex:1"><div class="cname">Real-Time Embedded Systems &amp; IoT</div><div class="corg">Enthu Technology Solutions India Pvt Ltd</div></div><button class="cvfy" onclick="alert('Verification portal coming soon!')">VERIFY</button></div>
+    <div class="card ccard rev"><div class="cico">📊</div><div style="flex:1"><div class="cname">Power BI Internship Program</div><div class="corg">CodeAlpha</div></div><button class="cvfy" onclick="alert('Verification portal coming soon!')">VERIFY</button></div>
+    <div class="card ccard rev"><div class="cico">🏆</div><div style="flex:1"><div class="cname">Universal Robo League – Innov8 / Robo Race</div><div class="corg">Robomatic</div></div><button class="cvfy" onclick="alert('Verification portal coming soon!')">VERIFY</button></div>
+    <div class="card ccard rev"><div class="cico">📈</div><div style="flex:1"><div class="cname">Power BI Data Modelling Basics</div><div class="corg">Simplilearn SkillUP</div></div><button class="cvfy" onclick="alert('Verification portal coming soon!')">VERIFY</button></div>
+    <div class="card ccard rev"><div class="cico">🎓</div><div style="flex:1"><div class="cname">Learnathon 2024 – 8 Courses Completed</div><div class="corg">ICT Academy</div></div><button class="cvfy" onclick="alert('Verification portal coming soon!')">VERIFY</button></div>
+    <div class="card ccard rev"><div class="cico">🤖</div><div style="flex:1"><div class="cname">Integrated Robotics Internship Certificate</div><div class="corg">iHub Robotics Pvt. Ltd.</div></div><button class="cvfy" onclick="alert('Verification portal coming soon!')">VERIFY</button></div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume" class="sec">
+  <div class="rev"><div class="stag">CURRICULUM VITAE</div><h2 class="stitle">My <em>Resume</em></h2></div>
+  <div class="card rbox rev">
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <button class="bp" onclick="downloadResume()">⬇ DOWNLOAD PDF</button>
+      <button class="bg" onclick="window.print()">🖨 PRINT</button>
+    </div>
+    <!-- PDF preview shown when uploaded -->
+    <div id="resume-preview-wrap" style="display:none;margin-top:1.5rem">
+      <iframe id="resume-iframe" style="width:100%;height:500px;border:1px solid rgba(0,255,231,.2);border-radius:4px;background:#fff"></iframe>
+    </div>
+    <!-- Placeholder shown when no PDF uploaded -->
+    <div id="resume-placeholder" class="rprev">
+      <div style="font-size:3.5rem">📄</div>
+      <div style="font-family:'Orbitron',sans-serif;font-size:.85rem;color:var(--c1)">RESUME PREVIEW</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:.7rem;color:var(--dim)">Admin can upload a PDF to display it here</div>
+      <div class="rinfo">
+        <div class="ri"><span>👤</span><span>Kishore A</span></div>
+        <div class="ri"><span>📧</span><span>akkishore831@gmail.com</span></div>
+        <div class="ri"><span>📞</span><span>+91 6383346724</span></div>
+        <div class="ri"><span>🎓</span><span>B.E. Mechatronics · CGPA 7.4</span></div>
+        <div class="ri"><span>🤖</span><span>3 Robotics Projects</span></div>
+        <div class="ri"><span>🏭</span><span>iHub Internship · Kochi</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec">
+  <div class="rev"><div class="stag">GET IN TOUCH</div><h2 class="stitle">Let's <em>Connect</em></h2></div>
+  <div class="cogrid">
+    <div class="colist rev">
+      <a href="mailto:akkishore831@gmail.com" class="coitem"><div class="coico">📧</div><div><div class="colbl">EMAIL</div><div class="coval">akkishore831@gmail.com</div></div></a>
+      <a href="tel:6383346724" class="coitem"><div class="coico">📞</div><div><div class="colbl">PHONE</div><div class="coval">+91 6383346724</div></div></a>
+      <a href="https://linkedin.com/in/kishore-a-a423a5330" target="_blank" class="coitem"><div class="coico">💼</div><div><div class="colbl">LINKEDIN</div><div class="coval">kishore-a-a423a5330</div></div></a>
+      <a href="https://github.com" target="_blank" class="coitem"><div class="coico">⌥</div><div><div class="colbl">GITHUB</div><div class="coval">github.com/kishore</div></div></a>
+      <a href="https://wa.me/916383346724" target="_blank" class="coitem"><div class="coico">💬</div><div><div class="colbl">WHATSAPP</div><div class="coval">Chat on WhatsApp</div></div></a>
+      <a href="#" class="coitem"><div class="coico">📍</div><div><div class="colbl">LOCATION</div><div class="coval">Dharmapuri, Tamil Nadu, India</div></div></a>
+    </div>
+    <div class="card cform rev">
+      <div class="atitle">// SEND A MESSAGE</div>
+      <label class="flbl">NAME</label><input class="finp" placeholder="Your full name"/>
+      <label class="flbl">EMAIL</label><input class="finp" placeholder="your@email.com"/>
+      <label class="flbl">SUBJECT</label><input class="finp" placeholder="Job opportunity / Collaboration"/>
+      <label class="flbl">MESSAGE</label>
+      <textarea class="finp" placeholder="Tell me about your project or opportunity..."></textarea>
+      <button class="fsbmt" onclick="alert('Message sent! Kishore will get back to you soon. 🚀')">⚡ TRANSMIT MESSAGE</button>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN — hidden from nav, access via URL hash #admin -->
+<section id="admin" class="sec" style="display:none">
+  <div class="stag">ADMIN</div><h2 class="stitle">Admin <em>Panel</em></h2>
+
+  <!-- LOGIN -->
+  <div id="admin-login" style="text-align:center;margin-top:2rem">
+    <div class="card" style="display:inline-block;padding:2rem 2.5rem;min-width:320px">
+      <div class="atitle" style="text-align:center;margin-bottom:1.5rem">🔐 ADMIN ACCESS</div>
+      <div id="admin-err" style="color:#ff003c;font-family:'Share Tech Mono',monospace;font-size:.65rem;margin-bottom:.75rem;display:none">❌ Wrong password</div>
+      <div style="display:flex;flex-direction:column;gap:1rem;align-items:center">
+        <input type="password" id="adminpw" placeholder="Enter admin password" class="finp" style="width:260px" onkeydown="if(event.key==='Enter')adminLogin()"/>
+        <button class="bp" onclick="adminLogin()">AUTHENTICATE</button>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:.6rem;color:var(--dim)">Password: kishore@admin</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL (shown after login) -->
+  <div id="admin-panel" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;flex-wrap:wrap;gap:1rem">
+      <div class="ibadge">✅ AUTHENTICATED · ADMIN MODE</div>
+      <button class="bg" onclick="adminLogout()">LOGOUT</button>
+    </div>
+
+    <!-- UPLOAD RESUME -->
+    <div class="card acard" style="margin-bottom:1.5rem">
+      <div class="atitle">📄 UPLOAD RESUME PDF</div>
+      <p style="color:var(--dim);font-size:.85rem;margin-bottom:1.25rem">Upload your resume PDF. It will be stored locally and shown in the Resume section for visitors to download.</p>
+      <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+        <label style="cursor:pointer">
+          <input type="file" id="resumeFile" accept=".pdf" style="display:none" onchange="uploadResume(this)"/>
+          <span class="bp" style="display:inline-block">📁 CHOOSE PDF FILE</span>
+        </label>
+        <span id="resume-filename" style="font-family:'Share Tech Mono',monospace;font-size:.7rem;color:var(--dim)">No file chosen</span>
+        <button class="bg" id="clearResumeBtn" onclick="clearResume()" style="display:none">🗑 REMOVE</button>
+      </div>
+      <div id="resume-upload-status" style="margin-top:1rem;font-family:'Share Tech Mono',monospace;font-size:.7rem"></div>
+    </div>
+
+    <!-- UPDATE BIO -->
+    <div class="card acard" style="margin-bottom:1.5rem">
+      <div class="atitle">✏️ UPDATE BIO / TAGLINE</div>
+      <label class="flbl">HERO TAGLINE (shown under name)</label>
+      <input class="finp" id="admin-tagline" placeholder="e.g. Graduate Mechatronics Engineer specializing in..."/>
+      <label class="flbl">FOOTER TAGLINE</label>
+      <input class="finp" id="admin-footer-tag" placeholder="e.g. Mechatronics Engineer, Graduate Engineer Trainee"/>
+      <button class="bp" onclick="saveBio()" style="width:auto;padding:10px 24px">💾 SAVE CHANGES</button>
+      <div id="bio-status" style="margin-top:.75rem;font-family:'Share Tech Mono',monospace;font-size:.7rem;color:#00ff88;display:none">✅ Saved successfully!</div>
+    </div>
+
+    <!-- UPDATE CONTACT -->
+    <div class="card acard" style="margin-bottom:1.5rem">
+      <div class="atitle">📞 UPDATE CONTACT INFO</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div><label class="flbl">EMAIL</label><input class="finp" id="admin-email" placeholder="your@email.com"/></div>
+        <div><label class="flbl">PHONE</label><input class="finp" id="admin-phone" placeholder="+91 XXXXXXXXXX"/></div>
+        <div><label class="flbl">LINKEDIN URL</label><input class="finp" id="admin-linkedin" placeholder="https://linkedin.com/in/..."/></div>
+        <div><label class="flbl">GITHUB URL</label><input class="finp" id="admin-github" placeholder="https://github.com/..."/></div>
+      </div>
+      <button class="bp" onclick="saveContact()" style="width:auto;padding:10px 24px;margin-top:.5rem">💾 SAVE CONTACT</button>
+      <div id="contact-status" style="margin-top:.75rem;font-family:'Share Tech Mono',monospace;font-size:.7rem;color:#00ff88;display:none">✅ Saved successfully!</div>
+    </div>
+
+    <!-- CHANGE PASSWORD -->
+    <div class="card acard">
+      <div class="atitle">🔑 CHANGE PASSWORD</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div><label class="flbl">NEW PASSWORD</label><input type="password" class="finp" id="admin-newpw" placeholder="New password"/></div>
+        <div><label class="flbl">CONFIRM PASSWORD</label><input type="password" class="finp" id="admin-confirmpw" placeholder="Confirm password"/></div>
+      </div>
+      <button class="bp" onclick="changePassword()" style="width:auto;padding:10px 24px;margin-top:.5rem">🔑 UPDATE PASSWORD</button>
+      <div id="pw-status" style="margin-top:.75rem;font-family:'Share Tech Mono',monospace;font-size:.7rem;display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fname">KISHORE A</div>
+  <div style="font-family:'Share Tech Mono',monospace;font-size:.7rem;color:var(--dim);margin-bottom:1rem">Mechatronics Engineer, Graduate Engineer Trainee</div>
+  <div style="display:flex;justify-content:center;gap:.75rem;margin-bottom:1.5rem">
+    <a href="mailto:akkishore831@gmail.com" style="width:34px;height:34px;border-radius:3px;display:flex;align-items:center;justify-content:center;background:var(--panel);border:1px solid rgba(0,255,231,.1);color:var(--dim);font-size:.85rem;transition:all .3s;text-decoration:none">✉</a>
+    <a href="https://linkedin.com/in/kishore-a-a423a5330" target="_blank" style="width:34px;height:34px;border-radius:3px;display:flex;align-items:center;justify-content:center;background:var(--panel);border:1px solid rgba(0,255,231,.1);color:var(--dim);font-size:.85rem;transition:all .3s;text-decoration:none">in</a>
+    <a href="https://github.com" target="_blank" style="width:34px;height:34px;border-radius:3px;display:flex;align-items:center;justify-content:center;background:var(--panel);border:1px solid rgba(0,255,231,.1);color:var(--dim);font-size:.85rem;transition:all .3s;text-decoration:none">⌥</a>
+  </div>
+  <div style="font-family:'Share Tech Mono',monospace;font-size:.65rem;color:var(--dim)">© 2025 Kishore A · Dharmapuri, Tamil Nadu, India</div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="btop" id="btop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- CHATBOT -->
+<button class="cbot-btn" onclick="toggleChat()">🤖</button>
+<div class="cbot hide" id="cbot">
+  <div class="cbh">
+    <div class="cbav">🤖</div>
+    <div><div class="cbn">KISHORE.AI</div><div class="cbs">● ONLINE</div></div>
+    <button onclick="toggleChat()" style="margin-left:auto;background:none;border:none;color:var(--dim);cursor:pointer;font-size:1rem">✕</button>
+  </div>
+  <div class="cbmsg" id="cbmsg">
+    <div class="cm b">Hey! I'm Kishore's AI assistant 🤖 Ask me about his projects, skills, or how to hire him!</div>
+  </div>
+  <div class="cbi2">
+    <input id="cbinput" placeholder="Ask about Kishore..." onkeydown="if(event.key==='Enter')sendChat()"/>
+    <button onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<script>
+// Loader — force hide after 1.5s, no transition delay
+setTimeout(()=>{
+  const l=document.getElementById('loader');
+  l.style.display='none';
+  l.classList.add('done');
+},1500);
+
+// Scroll progress + nav shadow + back-to-top
+window.addEventListener('scroll',()=>{
+  const el=document.documentElement;
+  const pct=window.scrollY/(el.scrollHeight-el.clientHeight)*100;
+  document.getElementById('prog').style.width=pct+'%';
+  const btop=document.getElementById('btop');
+  if(window.scrollY>400)btop.classList.add('on'); else btop.classList.remove('on');
+  // Reveal
+  document.querySelectorAll('.rev').forEach(el=>{
+    const r=el.getBoundingClientRect();
+    if(r.top<window.innerHeight-60)el.classList.add('vis');
+  });
+  // Skill bars
+  document.querySelectorAll('.skfill').forEach(el=>{
+    const r=el.getBoundingClientRect();
+    if(r.top<window.innerHeight+100&&!el.dataset.animated){
+      el.dataset.animated='1';
+      el.style.width=el.dataset.pct+'%';
+    }
+  });
+  // Counters
+  document.querySelectorAll('.snum[data-target]').forEach(el=>{
+    const r=el.getBoundingClientRect();
+    if(r.top<window.innerHeight&&!el.dataset.counted){
+      el.dataset.counted='1';
+      const target=parseFloat(el.dataset.target);
+      const suffix=el.dataset.suffix||'';
+      const isFloat=target%1!==0;
+      let s=0;const step=target/60;
+      const tm=setInterval(()=>{
+        s=Math.min(s+step,target);
+        el.textContent=(isFloat?s.toFixed(1):Math.floor(s))+suffix;
+        if(s>=target)clearInterval(tm);
+      },16);
+    }
+  });
+});
+
+// Trigger on load too
+setTimeout(()=>{window.dispatchEvent(new Event('scroll'));},100);
+
+// Nav mobile
+function toggleMob(){
+  const nl=document.getElementById('nlinks');
+  const btn=document.getElementById('mbtn');
+  nl.classList.toggle('open');
+  btn.textContent=nl.classList.contains('open')?'✕':'☰';
+}
+
+// Smooth scroll
+function go(id){
+  const el=document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:'smooth'});
+  const nl=document.getElementById('nlinks');
+  nl.classList.remove('open');
+  document.getElementById('mbtn').textContent='☰';
+}
+
+// Typewriter
+const texts=['Robotics Engineer','Embedded Developer','AI Systems Builder','Mechatronics Specialist','IoT Innovator'];
+let ti=0,tc=0,del=false;
+function typeStep(){
+  const full=texts[ti];
+  const tw=document.getElementById('typewriter');
+  if(!tw)return;
+  if(!del&&tc===full.length){setTimeout(()=>{del=true;typeStep();},2200);return;}
+  if(del&&tc===0){del=false;ti=(ti+1)%texts.length;setTimeout(typeStep,200);return;}
+  tc=del?tc-1:tc+1;
+  tw.textContent=full.slice(0,tc);
+  setTimeout(typeStep,del?50:90);
+}
+typeStep();
+
+// Admin
+const ADMIN_PW_KEY='kishore_admin_pw';
+const RESUME_KEY='kishore_resume_b64';
+const RESUME_NAME_KEY='kishore_resume_name';
+
+function getAdminPw(){return localStorage.getItem(ADMIN_PW_KEY)||'kishore@admin';}
+
+function adminLogin(){
+  const pw=document.getElementById('adminpw').value;
+  const err=document.getElementById('admin-err');
+  if(pw===getAdminPw()){
+    err.style.display='none';
+    document.getElementById('admin-login').style.display='none';
+    document.getElementById('admin-panel').style.display='block';
+    loadAdminFields();
+  } else {
+    err.style.display='block';
+    document.getElementById('adminpw').value='';
+  }
+}
+function adminLogout(){
+  document.getElementById('admin-login').style.display='block';
+  document.getElementById('admin-panel').style.display='none';
+  document.getElementById('adminpw').value='';
+}
+
+function loadAdminFields(){
+  // Bio
+  const tagline=localStorage.getItem('kishore_tagline');
+  const footerTag=localStorage.getItem('kishore_footer_tag');
+  if(tagline)document.getElementById('admin-tagline').value=tagline;
+  if(footerTag)document.getElementById('admin-footer-tag').value=footerTag;
+  // Contact
+  const email=localStorage.getItem('kishore_email');
+  const phone=localStorage.getItem('kishore_phone');
+  const linkedin=localStorage.getItem('kishore_linkedin');
+  const github=localStorage.getItem('kishore_github');
+  if(email)document.getElementById('admin-email').value=email;
+  if(phone)document.getElementById('admin-phone').value=phone;
+  if(linkedin)document.getElementById('admin-linkedin').value=linkedin;
+  if(github)document.getElementById('admin-github').value=github;
+  // Resume filename
+  const name=localStorage.getItem(RESUME_NAME_KEY);
+  if(name){
+    document.getElementById('resume-filename').textContent=name;
+    document.getElementById('clearResumeBtn').style.display='inline-block';
+  }
+}
+
+function uploadResume(input){
+  const file=input.files[0];
+  if(!file)return;
+  if(file.type!=='application/pdf'){
+    document.getElementById('resume-upload-status').innerHTML='<span style="color:#ff003c">❌ Only PDF files allowed</span>';
+    return;
+  }
+  if(file.size>5*1024*1024){
+    document.getElementById('resume-upload-status').innerHTML='<span style="color:#ff003c">❌ File too large (max 5MB)</span>';
+    return;
+  }
+  document.getElementById('resume-upload-status').innerHTML='<span style="color:var(--c1)">⏳ Reading file...</span>';
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      localStorage.setItem(RESUME_KEY,e.target.result);
+      localStorage.setItem(RESUME_NAME_KEY,file.name);
+      document.getElementById('resume-filename').textContent=file.name;
+      document.getElementById('clearResumeBtn').style.display='inline-block';
+      document.getElementById('resume-upload-status').innerHTML='<span style="color:#00ff88">✅ Resume uploaded! Visitors can now download it.</span>';
+      applyResume();
+    }catch(err){
+      document.getElementById('resume-upload-status').innerHTML='<span style="color:#ff003c">❌ Storage full. Try a smaller PDF.</span>';
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearResume(){
+  localStorage.removeItem(RESUME_KEY);
+  localStorage.removeItem(RESUME_NAME_KEY);
+  document.getElementById('resume-filename').textContent='No file chosen';
+  document.getElementById('clearResumeBtn').style.display='none';
+  document.getElementById('resume-upload-status').innerHTML='<span style="color:var(--dim)">Resume removed.</span>';
+  document.getElementById('resumeFile').value='';
+  applyResume();
+}
+
+function applyResume(){
+  const data=localStorage.getItem(RESUME_KEY);
+  const placeholder=document.getElementById('resume-placeholder');
+  const previewWrap=document.getElementById('resume-preview-wrap');
+  const iframe=document.getElementById('resume-iframe');
+  if(data){
+    placeholder.style.display='none';
+    previewWrap.style.display='block';
+    iframe.src=data;
+  } else {
+    placeholder.style.display='flex';
+    previewWrap.style.display='none';
+    iframe.src='';
+  }
+}
+
+function downloadResume(){
+  const data=localStorage.getItem(RESUME_KEY);
+  const name=localStorage.getItem(RESUME_NAME_KEY)||'Kishore_A_Resume.pdf';
+  if(!data){alert('Resume not uploaded yet. Please check back later.');return;}
+  const a=document.createElement('a');
+  a.href=data;
+  a.download=name;
+  a.click();
+}
+
+function saveBio(){
+  const tagline=document.getElementById('admin-tagline').value.trim();
+  const footerTag=document.getElementById('admin-footer-tag').value.trim();
+  if(tagline){localStorage.setItem('kishore_tagline',tagline);document.querySelector('.hsub').textContent=tagline;}
+  if(footerTag){localStorage.setItem('kishore_footer_tag',footerTag);document.querySelector('footer .fname+div').textContent=footerTag;}
+  const s=document.getElementById('bio-status');
+  s.style.display='block';setTimeout(()=>s.style.display='none',3000);
+}
+
+function saveContact(){
+  const email=document.getElementById('admin-email').value.trim();
+  const phone=document.getElementById('admin-phone').value.trim();
+  const linkedin=document.getElementById('admin-linkedin').value.trim();
+  const github=document.getElementById('admin-github').value.trim();
+  if(email)localStorage.setItem('kishore_email',email);
+  if(phone)localStorage.setItem('kishore_phone',phone);
+  if(linkedin)localStorage.setItem('kishore_linkedin',linkedin);
+  if(github)localStorage.setItem('kishore_github',github);
+  const s=document.getElementById('contact-status');
+  s.style.display='block';setTimeout(()=>s.style.display='none',3000);
+}
+
+function changePassword(){
+  const np=document.getElementById('admin-newpw').value;
+  const cp=document.getElementById('admin-confirmpw').value;
+  const s=document.getElementById('pw-status');
+  if(!np){s.style.color='#ff003c';s.textContent='❌ Enter a new password';s.style.display='block';return;}
+  if(np!==cp){s.style.color='#ff003c';s.textContent='❌ Passwords do not match';s.style.display='block';return;}
+  localStorage.setItem(ADMIN_PW_KEY,np);
+  s.style.color='#00ff88';s.textContent='✅ Password updated!';s.style.display='block';
+  document.getElementById('admin-newpw').value='';
+  document.getElementById('admin-confirmpw').value='';
+  setTimeout(()=>s.style.display='none',3000);
+}
+
+// Theme toggle
+function toggleTheme(){
+  const isLight=document.body.classList.toggle('light');
+  document.getElementById('themeKnob').textContent=isLight?'☀️':'🌙';
+  localStorage.setItem('kishore_theme',isLight?'light':'dark');
+}
+// Apply saved theme on load
+(function(){
+  const saved=localStorage.getItem('kishore_theme');
+  if(saved==='light'){
+    document.body.classList.add('light');
+    const k=document.getElementById('themeKnob');
+    if(k)k.textContent='☀️';
+  }
+})();
+let logoClicks=0,logoTimer=null;
+function logoClick(){
+  logoClicks++;
+  clearTimeout(logoTimer);
+  if(logoClicks>=5){
+    logoClicks=0;
+    const adminSec=document.getElementById('admin');
+    adminSec.style.display='block';
+    adminSec.scrollIntoView({behavior:'smooth'});
+    window.history.replaceState(null,'','#admin');
+  } else {
+    if(logoClicks===1) go('hero');
+    logoTimer=setTimeout(()=>{logoClicks=0;},1500);
+  }
+}
+
+function checkAdminHash(){
+  const adminSec=document.getElementById('admin');
+  if(window.location.hash==='#admin'){
+    adminSec.style.display='block';
+    setTimeout(()=>adminSec.scrollIntoView({behavior:'smooth'}),100);
+  } else {
+    adminSec.style.display='none';
+  }
+}
+window.addEventListener('hashchange',checkAdminHash);
+checkAdminHash();
+
+// Apply saved data on page load
+(function applyStoredData(){
+  const tagline=localStorage.getItem('kishore_tagline');
+  const footerTag=localStorage.getItem('kishore_footer_tag');
+  if(tagline){const el=document.querySelector('.hsub');if(el)el.textContent=tagline;}
+  if(footerTag){const el=document.querySelector('footer .fname+div');if(el)el.textContent=footerTag;}
+  applyResume();
+})();
+
+// Chatbot
+function toggleChat(){document.getElementById('cbot').classList.toggle('hide');}
+function sendChat(){
+  const inp=document.getElementById('cbinput');
+  const msg=inp.value.trim();
+  if(!msg)return;
+  const box=document.getElementById('cbmsg');
+  box.innerHTML+=`<div class="cm u">${msg}</div>`;
+  inp.value='';
+  const q=msg.toLowerCase();
+  let r="Ask me about Kishore's skills, projects, internship, or how to get in touch!";
+  if(q.includes('project')||q.includes('robot'))r="Kishore built 3 major projects: 🦾 Smart Semi-Humanoid Robot (AI/OCR medicine delivery), 🤖 Semi-Humanoid Robot (ESP32 + RPi), and 🚗 Smart Campus Mobility Robot!";
+  else if(q.includes('skill')||q.includes('tech'))r="Core skills: Python, Embedded C, ESP32, Raspberry Pi 5, ROS, OpenCV, CATIA, Power BI. He's a robotics + embedded systems specialist!";
+  else if(q.includes('edu')||q.includes('college'))r="B.E. Mechatronics Engineering from Akshaya College of Engineering & Technology, Coimbatore. CGPA: 7.4/10 (Class of 2026) 🎓";
+  else if(q.includes('intern'))r="Completed Integrated Robotics Internship at iHub Robotics Pvt. Ltd., Kochi (June–July 2025) — ROS, 3D Printing, Robotics Simulation & Automation! 🏭";
+  else if(q.includes('contact')||q.includes('hire')||q.includes('email'))r="📧 akkishore831@gmail.com | 📞 +91 6383346724 | LinkedIn: kishore-a-a423a5330. He's open to GET roles!";
+  else if(q.includes('cert'))r="6+ certifications: Embedded Systems & IoT (Enthu Tech), Power BI (CodeAlpha & Simplilearn), Universal Robo League, Learnathon 2024, iHub Internship Certificate! 📜";
+  setTimeout(()=>{box.innerHTML+=`<div class="cm b">${r}</div>`;box.scrollTop=box.scrollHeight;},500);
+  box.scrollTop=box.scrollHeight;
+}
+</script>
+</body>
+</html>
